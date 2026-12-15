@@ -62,9 +62,7 @@ Add one row for each stakeholder.
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
 | _Municipal spatial planners_ | _Professionals responsible for urban development and housing planning_ | _Increased housing capacity with limited negative impacts_ | _Updated building information, scenario comparison and measurable indicators_ | _High as they are familiar with GIS and spatial planning tools _ | _High as they have expertise in urban development and planning_ |
-
 | _Housing corporations_ | _Organisations managing residential properties_ | _Identification of potential housing expansion opportunities_ | _Building-level screening and estimated housing capacity_ | _Medium as they are familiar with property maps and spatial information_ | _High as they have experience in housing development and management_ |
-
 | _Local residents_ | _People living in and around the study area_ | _Preservation of sunlight and residential liveability_ | _Accessible visualisation of potential development impacts_ | _Low as they generally have limited experience with specialised geospatial tools_ | _Medium as they have first-hand knowledge of neighbourhood living conditions_ |
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
