@@ -5,37 +5,41 @@
 
 ## Preparation: existing Digital Twins
 
-### Example 1: _Helsinki Energy and Climate Atlas (part of the Helsinki 3D+ city model)_
+### Example 1: _Helsinki Energy and Climate Atlas_
 
-**Link for access:** _URL_
-
-| Question | Answer |
-| --- | --- |
-| What is the goal of the Digital Twin? | _Your answer here._ |
-| What questions can it answer? | _Your answer here._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
-| How are outcomes measured? | _Your answer here._ |
-
-### Example 2: _name of the Digital Twin_
-
-**Link for access:** _URL_
+**Link for access:** _[URL](https://kartta.hel.fi/3d/atlas)_
 
 | Question | Answer |
 | --- | --- |
-| What is the goal of the Digital Twin? | _Your answer here._ |
-| What questions can it answer? | _Your answer here._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
-| How are outcomes measured? | _Your answer here._ |
+| What is the goal of the Digital Twin? | _To support sustainable urban planning by assessing building energy consumption, renovation opportunities and renewable energy potential._ |
+| What questions can it answer? | _What is a building's estimated energy demand? How much solar radiation reaches its roof and facades? How might heating demand change under future climatic conditions?_ |
+| What is positive? | _It integrates continuously updated semantic 3D city models with building registers, consumption data and environmental simulations._ |
+| What would you have done differently? | _I would introduce interactive building modifications to assess how proposed developments affect sunlight availability in surrounding buildings.._ |
+| Who are the target audience and stakeholders? | _Municipal planners, housing companies, residents and energy service providers._ |
+| How are outcomes measured? | _Energy consumption, simulated heating demand, solar radiation and geothermal energy potential._ |
+**Reference:** [City of Helsinki – Helsinki 3D](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d)
+
+### Example 2: _Zürich 4D – Digital Twin of Zürich_
+
+**Link for access:** [_URL_](https://www.stadt-zuerich.ch/de/stadtleben/stadtportraet/zuerich-digital/zuerich-vier-d.html)
+
+| Question | Answer |
+| --- | --- |
+| What is the goal of the Digital Twin? | _To support urban planning by representing the city's existing buildings, proposed developments and spatial changes over time._ |
+| What questions can it answer? | _How will proposed developments influence the urban landscape? How has the built environment changed over time?_ |
+| What is positive? | _It integrates regularly updated 3D geospatial data with planned developments and historical city models, supporting spatial and temporal analysis._ |
+| What would you have done differently? | _would add quantitative scenario comparisons between additional housing capacity and cumulative sunlight loss at the neighbourhood level, so planners can compare several extensions at once instead of judging each proposal separately._ |
+| Who are the target audience and stakeholders? | _Municipal planners, architects, developers, researchers and citizens._ |
+| How are outcomes measured? | _Building heights, spatial relationships, development changes over time and simulation outputs such as shadow extent._ |
+**Reference:** [The Digital Twin of the City of Zurich for Urban Planning (2020)](https://doi.org/10.1007/s41064-020-00092-2)
 
 ## 1. Decision Making
 
 ### 1.1 Your study case
 
-**Study case:** _Your answer here._
+**Study case:** _"A 3D Urban Digital Twin for Evaluating Vertical Housing Densification and Sunlight Trade-offs in Enschede"
+Enschede's Woonvisie 2024 sets an ambition to add 9,300 homes by 2032, prioritising development within the existing city. Vertical densification (optoppen), which involves adding storeys to existing buildings, offers an opportunity to increase housing capacity without consuming additional land. However, increased building heights can reduce direct sunlight received by neighbouring homes, affecting residential liveability.
+Mekkelholt, a residential neighbourhood in northern Enschede, is selected after a preliminary visual assessment of 3DBAG building models across five neighbourhoods: Wesselerbrink, Mekkelholt, Deppenbroek, Boddenkamp and Stroinkslanden. Mekkelholt presents a suitable combination of apparently flat-roofed apartment blocks, varying building heights, orientations and spacing. Approximately 10–20 buildings will be selected within a compact study area to investigate individual and cumulative sunlight impacts._
 
 **What is your Digital Twin goal?**
 
