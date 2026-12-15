@@ -30,8 +30,8 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 **Result**
 
-![Exercise A1 result](https://universiteittwente-my.sharepoint.com/:f:/r/personal/s_bhagat_student_utwente_nl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fs%5Fbhagat%5Fstudent%5Futwente%5Fnl%2FDocuments%2FDigital%5FTwins%5FExercises%2FDigital%20twins%20exercise%2FExercise1&share=cgp0kH7CzY6nRImQiwXwt6i6EgUBNmo1ZNMdwrjeRNhLzpnlGQ)
-
+![Exercise A1 result](figures/track-a/output.png)
+[OneDrive folder](https://universiteittwente-my.sharepoint.com/:f:/r/personal/s_bhagat_student_utwente_nl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fs%5Fbhagat%5Fstudent%5Futwente%5Fnl%2FDocuments%2FDigital%5FTwins%5FExercises%2FDigital%20twins%20exercise%2FExercise1&share=cgp0kH7CzY6nRImQiwXwt6i6EgUBNmo1ZNMdwrjeRNhLzpnlGQ)
 _Optional: link to an output file or online result._
 
 **Reflection**
