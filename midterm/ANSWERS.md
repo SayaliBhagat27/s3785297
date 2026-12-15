@@ -1,11 +1,11 @@
 # Midterm Assignment – Answer Sheet
 
-**Student name:** _your name_
-**Date:** _submission date_
+**Student name:** _Sayali Bhagat_
+**Date:** _16 December 2026_
 
 ## Preparation: existing Digital Twins
 
-### Example 1: _name of the Digital Twin_
+### Example 1: _Helsinki Energy and Climate Atlas (part of the Helsinki 3D+ city model)_
 
 **Link for access:** _URL_
 
