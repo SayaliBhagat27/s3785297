@@ -43,11 +43,17 @@ Mekkelholt, a residential neighbourhood in northern Enschede, is selected after 
 
 **What is your Digital Twin goal?**
 
-_Your answer here._
+_The goal is to develop an interactive 3D web-based Digital Twin that supports municipal planners in identifying suitable buildings for vertical densification while minimising negative impacts on neighbouring sunlight availability. Users will be able to simulate additional storeys on individual or multiple buildings, estimate additional housing capacity and compare sunlight impacts under configurable assessment criteria.
+The Digital Twin will maintain stored development scenarios and support periodic building data updates, with results accessible through a documented REST API._
 
 **What questions can your Digital Twin answer?**
 
-- _Your answer here._
+ _-Which buildings are potential candidates for vertical densification based on their existing geometry and roof characteristics?_
+ _- How do vertical extensions affect direct sunlight availability on neighbouring building façades?_
+ _- What are the cumulative sunlight impacts when multiple buildings are extended simultaneously?_
+ _- Which development scenarios offer the most favourable trade-off between additional housing capacity and sunlight loss?_
+_- How do previously assessed development scenarios change when the underlying building data is updated?_
+ 
 
 **Who are your target audience and stakeholders?**
 
@@ -55,13 +61,17 @@ Add one row for each stakeholder.
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
-| _Name_ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Level and short reason_ | _Level and short reason_ |
+| _Municipal spatial planners_ | _Professionals responsible for urban development and housing planning_ | _Increased housing capacity with limited negative impacts_ | _Updated building information, scenario comparison and measurable indicators_ | _High as they are familiar with GIS and spatial planning tools _ | _High as they have expertise in urban development and planning_ |
+
+| _Housing corporations_ | _Organisations managing residential properties_ | _Identification of potential housing expansion opportunities_ | _Building-level screening and estimated housing capacity_ | _Medium as they are familiar with property maps and spatial information_ | _High as they have experience in housing development and management_ |
+
+| _Local residents_ | _People living in and around the study area_ | _Preservation of sunlight and residential liveability_ | _Accessible visualisation of potential development impacts_ | _Low as they generally have limited experience with specialised geospatial tools_ | _Medium as they have first-hand knowledge of neighbourhood living conditions_ |
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
-_Your answer here._
+_Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios._
 
 **How will you measure these outcomes?**
 
@@ -70,10 +80,16 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
 | _Example: Shaded sidewalks_ | _Sidewalk in shade at 15:00, measured with a 3D GIS shadow analysis._ | _% of sidewalk length_ | _Monthly_ |
-| _Indicator 1_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
-| _Indicator 2_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| _Additional floor area_ | _Footprint × added floors_ | _m²_ | _Per scenario_ |
+| _Estimated additional homes_ | _Additional floor area multiplied by usable floor area share and divided by assumed dwelling size_ | _Number of dwellings_ | _Per scenario_ |
+| _Direct sunlight duration_ | _Duration of unobstructed direct sunlight at representative façade points on selected assessment dates_ | _Hours/day_ | _Per scenario and assessment date_ |
+| _Sunlight loss_ | _Existing minus proposed sun hours per point_ | _Hours/day and %_ | _Per scenario_ |
+| _Affected façade points_ | _Number of façade points falling below the selected sunlight threshold following extension_ | _Count_ | _Per scenario_ |
+| _Threshold sensitivity_ | _Number of buildings whose assessment outcome changes when the minimum sunlight threshold is adjusted_ | _Count_ | _Per threshold change_ |
+| _Cumulative sunlight loss_ | _Total sunlight loss across assessed façade points when multiple buildings are extended together_ | _Point-hours/day_ | _Per combined scenario_ |
+| _Housing–sunlight trade-off_ | _Comparison of estimated additional homes against cumulative sunlight loss_ | _Dwellings and point-hours/day_ | _Per scenario_ |
+| _Model currency_ | _Release date and version of the building datasets used in the Digital Twin_ | _Date and version ID_ | _Monthly update check_ |
 
-Add as many indicators as you need.
 
 ## 2. Collection and Interactions
 
@@ -83,23 +99,84 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-| _Dataset_ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+## 2. Collection and Interactions
 
-Add as many datasets as you need.
+### 2.1 Data needs
+
+| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
+| --- | --- | --- | --- | --- | --- |
+## 2. Collection and Interactions
+
+### 2.1 Data needs
+
+| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
+| --- | --- | --- | --- | --- | --- |
+| _3D building models (LoD1.2; LoD2.2 where roof shape matters)_ | _Existing building geometry, roof identification and sunlight analysis_ | _Yes_ | _Open data (CC BY 4.0)_ | _[3DBAG](https://3dbag.nl/en/download)_ | _Download CityJSON or GeoPackage tiles for the study area and record the release version_ |
+| _Building footprints and attributes (BAG)_ | _Building identification, residential use, construction year and identifiers for joining to 3DBAG_ | _Yes_ | _Open data (Public Domain Mark 1.0)_ | _[PDOK BAG OGC API](https://api.pdok.nl/kadaster/bag/ogc/v2)_ | _Query building and residential-unit records by area and join using building identifiers_ |
+| _Digital Terrain Model (AHN4)_ | _Ground elevation and terrain representation_ | _Yes_ | _Open data (CC0 1.0)_ | _[AHN](https://www.ahn.nl/dataroom)_ | _Download GeoTIFF elevation data covering the study area_ |
+| _Neighbourhood boundaries_ | _Delineation of Mekkelholt and spatial context_ | _Yes_ | _Open data with CBS and Kadaster attribution_ | _[CBS Wijk- en Buurtkaart 2026](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart-2026)_ | _Download GeoPackage boundaries and extract Mekkelholt_ |
+| _Solar position data_ | _Calculation of solar azimuth and elevation for sunlight analysis_ | _Yes (computed)_ | _Open-source library (BSD 3-Clause)_ | _[pvlib Python](https://pvlib-python.readthedocs.io/)_ | _Calculate using geographical coordinates, dates and times_ |
+| _Housing estimation parameters_ | _Define assumed dwelling size, storey height and usable floor area share to estimate additional housing capacity_ | _Partly_ | _Public documents and project-defined assumptions_ | _[Municipality of Enschede](https://www.enschede.nl/)_ | _Review housing documents and define adjustable parameters_ |
+| _Sunlight assessment criteria_ | _Define sunlight thresholds and assessment dates based on the light TNO norm_ | _Partly_ | _Public guidelines_ | _[IPLO – Bezonning](https://iplo.nl/thema/licht/bezonning/), [Enschede municipal document, Section 4.19](https://api1.ibabs.eu/publicdownload.aspx?id=dad06179-be48-47fc-8c9b-5d4f32337e6d&site=enschede#page=35)_ | _Configure TNO-inspired thresholds for preliminary façade-based screening_ |
+| _Proposed building extensions_ | _Simulation of individual and combined vertical densification scenarios_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Extrude additional storeys programmatically using Python_ |
+| _Scenario results and dataset versions_ | _Scenario comparison, historical records and reassessment following data updates_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Store scenario definitions, calculated indicators and version metadata in an SQLite database_ |
+
+
 
 ## 3. Process and Analysis
 
 ### 3.1 How can the data interact with each other?
 
-_Your answer here._
+_The 3DBAG building models will form the primary spatial representation of the Digital Twin. BAG attributes will be linked through unique building identifiers to identify residential buildings, while CBS neighbourhood boundaries will define the study area. AHN elevation data will provide terrain information where required. Spatial datasets will be aligned using a common coordinate reference system (EPSG:28992)._
+
+_Proposed building extensions will interact with existing building geometries and computed solar positions to determine sunlight obstruction. Housing estimation parameters will be combine with additional floor area to estimate potential housing capacity. Calculated sunlight durations will be evaluated against configurable TNO-inspired thresholds._
+
+_Building identifiers will connect development scenarios, assessment results and and dataset versions within a database. When updated building information become available, affected scenarios will be identified and reassessed, maintaining the connection between the physical neighbourhood and its Digital Twin._
 
 ### 3.2 How can you process the data?
 
-_Your answer here._
+_1. Download and integrate 3DBAG, BAG and supporting spatial datasets using a common coordinate reference system.
+2. Identify potential candidate buildings based on residential use, roof shape and existing building height.
+3. Generate one or two additional storeys using Python and create representative measurement points on neighbouring residential façades.
+4. Calculate solar azimuth and elevation at regular time intervals for selected assessment dates using pvlib.
+5. Apply 3D ray casting to calculate direct sunlight duration under existing and proposed building configurations.
+6. Calculate additional floor area, estimated homes, sunlight loss and threshold attainment. Compare individual and combined extensions to evaluate housing–sunlight trade-offs.
+7. Store scenarios and calculated indicators in SQLite and provide access through a REST API and an interactive 3D interface.
+8. Periodically check for updated building datasets, identify changes and reassess affected development scenarios._
 
 ### 3.3 Flowchart
 
-Show the relationships and processes that need to occur in your Digital Twin. Save an image in `figures/` or write the flowchart in [Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
+
+
+```mermaid
+flowchart TD
+    A[3DBAG and BAG] --> E[Data integration]
+    B[AHN terrain data] --> E
+    C[CBS neighbourhood boundary] --> E
+    E --> F[Existing 3D neighbourhood model]
+    F --> G[Candidate building selection]
+    G --> H[Generate additional storeys]
+    F --> J[Baseline sunlight analysis]
+    H --> K[Proposed sunlight analysis]
+    D[Solar positions] --> J
+    D --> K
+    H --> L[Housing capacity estimation]
+    J --> M[Scenario comparison]
+    K --> M
+    L --> M
+    N[Sunlight assessment criteria] --> M
+    M --> O[(Scenario and results database)]
+    O --> P[REST API]
+    P --> Q[Interactive 3D interface]
+    Q --> R[Planning decisions]
+    Q --> H
+    S[Periodic building data updates] --> E
+    S --> T[Reassessment of stored scenarios]
+    O --> T
+    T --> H
+    R -. Potential physical development .-> U[Physical neighbourhood]
+    U -. Changes reflected in source datasets .-> S
+```
 
 <!-- Uncomment and update this line to show your image:
 ![Flowchart of the Digital Twin](figures/flowchart.png)
