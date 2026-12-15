@@ -38,7 +38,6 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 - **What did you do?**
   _I worked with AHN elevation data and 3D building models from 3DBAG to visualse the 3D representation of the University of Twente campus. In TerreSculptor, I processed the elevation data by adjusting the terrain dimensions, cropping the study area, correcting the elevation representation and resampling the data before exporting it as a 16-bit grayscale heightmap.
-
 In Blender, I imported two 3DBAG tiles in OBJ format using LoD2.2, which provides a more detailed representation of buildings, including their roof geometry. I combined the two tiles, adjusted their coordinates and corrected their orientation. The combined model was then separated into individual objects to allow further modifications and exported in OBJ format._
 - **What did you struggle with, and how did you solve it?**
   _As I had no experience with TerreSculptor and limited experience with Blender, it took some time to become familiar with their interfaces and tools. In TerreSculptor, understanding how changes in terrain spacing and scale affected the dimensions and elevation of the model was slightly challenging.
@@ -59,7 +58,6 @@ _[OneDrive folder](https://universiteittwente-my.sharepoint.com/:f:/r/personal/s
 
 - **What did you do?**
   _I worked with QGIS and Blender to create and modify a proposed building layout on the University of Twente campus. In QGIS, I created a polygon shapefile using the Dutch RD New coordinate system and digitised a building footprint on the vacant land north of the Horst complex. I used the negative buffer and difference tools to create an open water area within the building footprint and connected it to the existing water network. 
-
 In Blender, I imported both shapefiles using the GIS plugin and worked with vertices, edges and faces to modify the geometry. I merged the connecting vertices of the water polygons and reconstructed the faces of the building around the water area. I also used the Knife Project tool to identify where the water passes underneath the building. Finally, I added a reference image of the surrounding campus to provide spatial context to the model._
 - **What did you struggle with, and how did you solve it?**
   _I found the Knife Project tool in blender slightly difficult to use, as it required selecting the objects correctly and positioning the viewport in Top Orthographic view. Also, confirming that there are no hanging walls in the mesh was slightly challenging. Aligning the reference image with the building and water features required manual adjustments to its scale and position._
