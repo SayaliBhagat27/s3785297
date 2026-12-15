@@ -116,7 +116,6 @@ Flickering roads: the roads flickered because they sat at about the same height 
 Buildings standing upright: the building model came in standing on its edge because the file uses Y as up and Twinmotion uses Z. Rotating the folder 90° on X laid them flat._
 - **How useful is it for your own digital twin? Will you use it in your final?**
   _I do not intend to use Twinmotion as the main platform for my Digital Twin, as my project requires quantitative sunlight analysis, automated geometry modifications and interactive scenario comparisons. I would prefer to develop these functionalities using Python and a web-based 3D visualisation platform.
-
 I may still use Twinmotion for the final presentation or to create a short visualisation of the proposed development scenarios if time permits._
 
 ---
