@@ -2,8 +2,8 @@
 
 ### LIST OF EXERCISES
 
-**Student name:** _your name_
-**Date:** _submission date_
+**Student name:** Sayali Bhagat
+**Date:** 16 December 2026
 
 The exercises count for 5% of the final grade (results 2% + reflection 3%). Completing the other track as well gives a bonus of +2%.
 
@@ -26,11 +26,11 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 ## Track A – no programming
 
-### Exercise A1: _name of the exercise_
+### Exercise A1: Visualizing existing data from AHN and 3DBAG
 
 **Result**
 
-![Exercise A1 result](figures/track-a/a1_result.png)
+![Exercise A1 result](https://universiteittwente-my.sharepoint.com/:f:/r/personal/s_bhagat_student_utwente_nl/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fs%5Fbhagat%5Fstudent%5Futwente%5Fnl%2FDocuments%2FDigital%5FTwins%5FExercises%2FDigital%20twins%20exercise%2FExercise1&share=cgp0kH7CzY6nRImQiwXwt6i6EgUBNmo1ZNMdwrjeRNhLzpnlGQ)
 
 _Optional: link to an output file or online result._
 
