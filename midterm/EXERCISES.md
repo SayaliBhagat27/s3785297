@@ -37,11 +37,15 @@ _Optional: link to an output file or online result._
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  _I worked with AHN elevation data and 3D building models from 3DBAG to visualse the 3D representation of the University of Twente campus. In TerreSculptor, I processed the elevation data by adjusting the terrain dimensions, cropping the study area, correcting the elevation representation and resampling the data before exporting it as a 16-bit grayscale heightmap.
+
+In Blender, I imported two 3DBAG tiles in OBJ format using LoD2.2, which provides a more detailed representation of buildings, including their roof geometry. I combined the two tiles, adjusted their coordinates and corrected their orientation. The combined model was then separated into individual objects to allow further modifications and exported in OBJ format._
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  _As I had no experience with TerreSculptor and limited experience with Blender, it took some time to become familiar with their interfaces and tools. In TerreSculptor, understanding how changes in terrain spacing and scale affected the dimensions and elevation of the model was slightly challenging.
+  In Blender, I faced difficulty locating the building model after changing the median X, Y and Z coordinates to zero. I spent quite some time navigating around the viewport trying to find the model. Eventually, I selected all the geometry and used the ‘Frame Selected’ option under the View menu, which automatically focused the viewport on the selected model._
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  _My proposed Digital Twin focuses on assessing the potential for adding one or two storeys to existing buildings in Enschede and analysing their impact on sunlight exposure in the surrounding neighbourhood.
+  Working with individual building geometries is useful for my project, as I would need to modify selected buildings to simulate additional storeys while keeping the surrounding buildings unchanged. The exercise also highlighted the importance of maintaining consistent coordinates, orientation and scale, which are essential for accurate sunlight and shadow analysis._
 
 ### Exercise A2: _name of the exercise_
 
