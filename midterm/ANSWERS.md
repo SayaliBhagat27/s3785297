@@ -40,6 +40,7 @@
 **Study case:** _"A 3D Urban Digital Twin for Evaluating Vertical Housing Densification and Sunlight Trade-offs in Enschede"
 Enschede's Woonvisie 2024 sets an ambition to add 9,300 homes by 2032, prioritising development within the existing city. Vertical densification (optoppen), which involves adding storeys to existing buildings, offers an opportunity to increase housing capacity without consuming additional land. However, increased building heights can reduce direct sunlight received by neighbouring homes, affecting residential liveability.
 Mekkelholt, a residential neighbourhood in northern Enschede, is selected after a preliminary visual assessment of 3DBAG building models across five neighbourhoods: Wesselerbrink, Mekkelholt, Deppenbroek, Boddenkamp and Stroinkslanden. Mekkelholt presents a suitable combination of apparently flat-roofed apartment blocks, varying building heights, orientations and spacing. Approximately 10–20 buildings will be selected within a compact study area to investigate individual and cumulative sunlight impacts._
+**Reference:** [Gemeente Enschede – Woonvisie 2024](https://zoek.officielebekendmakingen.nl/gmb-2024-148660.html)
 
 **What is your Digital Twin goal?**
 
@@ -57,7 +58,6 @@ _- How do previously assessed development scenarios change when the underlying b
 
 **Who are your target audience and stakeholders?**
 
-Add one row for each stakeholder.
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
@@ -67,17 +67,15 @@ Add one row for each stakeholder.
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
-_Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
-
 _Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios._
+**Data licensing and sharing**
+
+Source datasets will retain their original licensing and attribution information. Dataset versions and access dates will be documented. Project-generated code and assessment results will be shared through GitHub, subject to source licensing conditions.
 
 **How will you measure these outcomes?**
 
-Define a few SMART indicators. Each indicator must be Specific, Measurable, Achievable, Realistic and Timely.
-
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
-| _Example: Shaded sidewalks_ | _Sidewalk in shade at 15:00, measured with a 3D GIS shadow analysis._ | _% of sidewalk length_ | _Monthly_ |
 | _Additional floor area_ | _Footprint × added floors_ | _m²_ | _Per scenario_ |
 | _Estimated additional homes_ | _Additional floor area multiplied by usable floor area share and divided by assumed dwelling size_ | _Number of dwellings_ | _Per scenario_ |
 | _Direct sunlight duration_ | _Duration of unobstructed direct sunlight at representative façade points on selected assessment dates_ | _Hours/day_ | _Per scenario and assessment date_ |
@@ -93,12 +91,8 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 
 ### 2.1 Data needs
 
-Explain which data you need, whether it is available, and whether it is open source or proprietary.
-
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-
-
 | _3D building models (LoD1.2; LoD2.2 where roof shape matters)_ | _Existing building geometry, roof identification and sunlight analysis_ | _Yes_ | _Open data (CC BY 4.0)_ | _[3DBAG](https://3dbag.nl/en/download)_ | _Download CityJSON or GeoPackage tiles for the study area and record the release version_ |
 | _Building footprints and attributes (BAG)_ | _Building identification, residential use, construction year and identifiers for joining to 3DBAG_ | _Yes_ | _Open data (Public Domain Mark 1.0)_ | _[PDOK BAG OGC API](https://api.pdok.nl/kadaster/bag/ogc/v2)_ | _Query building and residential-unit records by area and join using building identifiers_ |
 | _Digital Terrain Model (AHN4)_ | _Ground elevation and terrain representation_ | _Yes_ | _Open data (CC0 1.0)_ | _[AHN](https://www.ahn.nl/dataroom)_ | _Download GeoTIFF elevation data covering the study area_ |
@@ -109,6 +103,8 @@ Explain which data you need, whether it is available, and whether it is open sou
 | _Proposed building extensions_ | _Simulation of individual and combined vertical densification scenarios_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Extrude additional storeys programmatically using Python_ |
 | _Scenario results and dataset versions_ | _Scenario comparison, historical records and reassessment following data updates_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Store scenario definitions, calculated indicators and version metadata in an SQLite database_ |
 
+**Data licensing and sharing**
+Source datasets will retain their original licensing and attribution information. Dataset versions and access dates will be documented. Project-generated code and assessment results will be shared through GitHub, subject to source licensing conditions.
 ### Level of Detail (LoD)
 LoD1.2 is sufficient for preliminary neighbourhood-scale sunlight analysis, while LoD2.2 provides detailed roof geometry for candidate selection and more accurate shadow calculations. Higher levels of detail are unnecessary for façade-based screening. This balances accuracy, computational efficiency and project feasibility.
 
@@ -134,8 +130,6 @@ _1. Download and integrate 3DBAG, BAG and supporting spatial datasets using a co
 8. Periodically check for updated building datasets, identify changes and reassess affected development scenarios._
 
 ### 3.3 Flowchart
-
-
 
 ```mermaid
 flowchart TD
@@ -189,7 +183,6 @@ flowchart TD
 | Validation | Visual checks and numerical testing | QGIS, pytest | Supports geometry verification, calculation testing and reproducibility |
 
 **Related work**
-
 Existing tools such as [Schaduwplan](https://schaduwplan.nl/) support building-level sunlight assessments. The proposed Digital Twin does not aim to introduce a new sunlight calculation method. Instead, it focuses on neighbourhood-scale screening, cumulative development scenarios, housing–sunlight trade-offs and reassessment following building data updates. Where comparable assessment conditions are available, selected results will be cross-checked against existing sunlight assessment tools.
 
 ### 3.5 System architecture and standards
@@ -253,13 +246,9 @@ A Python-based web architecture is preferred over a standalone QGIS or Blender w
 
 ## 4. Insights
 
-### 4.1 UI mockup
-
-
-!-- Designed Using HTML
+### 4.1 UI mockup 
 ![UI mockup of the Digital Twin](figures/ui-mockup.png)
---
-
+*Interface mockup developed using HTML, CSS and JavaScript. Displayed assessment results are illustrative.*
 ### 4.2 User interaction and expected outcomes
 
 **How does the user interact with the Digital Twin?**
@@ -282,11 +271,15 @@ A Python-based web architecture is preferred over a standalone QGIS or Blender w
   
   ## 5. Work plan
 
-| Timeline | Planned activities | Expected outcomes |
+| Week | Planned activities | Expected outcome |
 | --- | --- | --- |
-| By the end of December | Collect datasets, define the study area, preprocess spatial data and identify candidate buildings | Integrated spatial dataset and existing 3D neighbourhood model |
-| By mid-January | Develop additional storey generation, sunlight analysis, housing estimation, threshold evaluation, scenario storage and REST API | Functional analytical backend with scenario generation and assessment capabilities |
-| By the end of January | Integrate the interactive 3D interface, implement dataset updates, validate results and complete documentation and presentation | Functional Digital Twin prototype with documented services and reproducible methodology |
+| 17–23 December | Collect datasets, define the study area and prepare building geometries | Integrated spatial dataset and candidate buildings |
+| 24 December–3 January | Develop 3D geometry processing and additional storey generation | Existing and proposed building models |
+| 4–10 January | Implement solar position calculations, ray casting and housing estimation | Sunlight and housing assessment indicators |
+| 11–17 January | Develop scenario storage, dataset update mechanism and REST API | Functional backend and documented API |
+| 18–21 January | Integrate the 3D interface, test calculations and prepare the presentation | Working Digital Twin prototype |
+| 22 January | Submit presentation and demonstration video | Prototype demonstration |
+| 23–29 January | Refine functionality, complete validation and final documentation | Final Digital Twin submission |
 
 ### Risks and fallback strategies
 
