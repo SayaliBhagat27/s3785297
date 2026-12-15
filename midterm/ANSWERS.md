@@ -99,18 +99,8 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-## 2. Collection and Interactions
 
-### 2.1 Data needs
 
-| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
-| --- | --- | --- | --- | --- | --- |
-## 2. Collection and Interactions
-
-### 2.1 Data needs
-
-| Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
-| --- | --- | --- | --- | --- | --- |
 | _3D building models (LoD1.2; LoD2.2 where roof shape matters)_ | _Existing building geometry, roof identification and sunlight analysis_ | _Yes_ | _Open data (CC BY 4.0)_ | _[3DBAG](https://3dbag.nl/en/download)_ | _Download CityJSON or GeoPackage tiles for the study area and record the release version_ |
 | _Building footprints and attributes (BAG)_ | _Building identification, residential use, construction year and identifiers for joining to 3DBAG_ | _Yes_ | _Open data (Public Domain Mark 1.0)_ | _[PDOK BAG OGC API](https://api.pdok.nl/kadaster/bag/ogc/v2)_ | _Query building and residential-unit records by area and join using building identifiers_ |
 | _Digital Terrain Model (AHN4)_ | _Ground elevation and terrain representation_ | _Yes_ | _Open data (CC0 1.0)_ | _[AHN](https://www.ahn.nl/dataroom)_ | _Download GeoTIFF elevation data covering the study area_ |
@@ -121,7 +111,8 @@ Explain which data you need, whether it is available, and whether it is open sou
 | _Proposed building extensions_ | _Simulation of individual and combined vertical densification scenarios_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Extrude additional storeys programmatically using Python_ |
 | _Scenario results and dataset versions_ | _Scenario comparison, historical records and reassessment following data updates_ | _No – generated within the project_ | _Project-generated data_ | _Digital Twin_ | _Store scenario definitions, calculated indicators and version metadata in an SQLite database_ |
 
-
+### Level of Detail (LoD)
+LoD1.2 is sufficient for preliminary neighbourhood-scale sunlight analysis, while LoD2.2 provides detailed roof geometry for candidate selection and more accurate shadow calculations. Higher levels of detail are unnecessary for façade-based screening. This balances accuracy, computational efficiency and project feasibility.
 
 ## 3. Process and Analysis
 
@@ -186,24 +177,125 @@ flowchart TD
 
 | Step | Method | Tool | Why this choice? |
 | --- | --- | --- | --- |
-| _Processing or visualization step_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| Data preparation | Spatial clipping, attribute joining and coordinate alignment | QGIS, GeoPandas, PyProj | Reproducible processing with visual checks in QGIS |
+| Candidate selection | Filter by residential use, building height and roof geometry | GeoPandas, Shapely | Automated building-level screening |
+| 3D geometry processing | Mesh processing and extrusion of additional storeys | Python, Trimesh | Programmatic generation of individual and combined extensions |
+| Solar position calculation | Calculate solar azimuth and elevation | pvlib | Established solar position algorithms |
+| Sunlight analysis | 3D ray casting from façade points towards the sun | Trimesh, NumPy | Supports automated scenario analysis and API integration, unlike a primarily desktop-based workflow using UMEP. Accelerated ray casting or reduced sampling density can improve performance |
+| Threshold evaluation | Evaluate sunlight duration against configurable criteria | Python, YAML | Allows assessment criteria to be modified without changing the calculation code |
+| Housing and scenario assessment | Floor area estimation and indicator comparison | Python, Pandas | Flexible housing calculations and scenario comparison |
+| Data storage | Store scenarios, indicators and dataset versions | SQLite, GeoPackage | Lightweight, file-based storage without the server setup required by PostGIS |
+| Data updates | Dataset version checking and change detection | Python, Requests | Supports periodic updates and scenario reassessment |
+| Service provision | REST API with OpenAPI documentation | FastAPI | Direct integration with custom Python calculations, with less configuration than a broader geospatial service framework such as pygeoapi |
+| 3D visualisation | Interactive web-based 3D interface | CesiumJS, HTML, CSS, JavaScript | Supports georeferenced 3D visualisation and scenario interaction. Streamlit with pydeck provides a simpler fallback |
+| Validation | Visual checks and numerical testing | QGIS, pytest | Supports geometry verification, calculation testing and reproducibility |
+
+**Related work**
+
+Existing tools such as [Schaduwplan](https://schaduwplan.nl/) support building-level sunlight assessments. The proposed Digital Twin does not aim to introduce a new sunlight calculation method. Instead, it focuses on neighbourhood-scale screening, cumulative development scenarios, housing–sunlight trade-offs and reassessment following building data updates. Where comparable assessment conditions are available, selected results will be cross-checked against existing sunlight assessment tools.
+
+### 3.5 System architecture and standards
+
+```mermaid
+flowchart TD
+    subgraph A[Data sources]
+        A1[3DBAG - CityJSON]
+        A2[BAG - OGC API]
+        A3[AHN - GeoTIFF]
+        A4[CBS - GeoPackage]
+    end
+    subgraph B[Data storage]
+        B1[Processed spatial data - GeoPackage]
+        B2[Scenarios and results - SQLite]
+        B3[Assessment criteria - YAML]
+    end
+    subgraph C[Processing layer - Python]
+        C1[Data integration and update checks]
+        C2[3D scenario generation]
+        C3[Solar position and ray casting]
+        C4[Housing and sunlight indicators]
+    end
+    subgraph D[Service layer]
+        D1[FastAPI - REST API]
+        D2[OpenAPI documentation]
+    end
+    subgraph E[Presentation layer]
+        E1[CesiumJS 3D viewer]
+        E2[Scenario controls and indicators]
+        E3[Municipal spatial planner]
+    end
+    A --> C1
+    C1 --> B1
+    B1 --> C2
+    C2 --> C3
+    C3 --> C4
+    B3 --> C4
+    C4 --> B2
+    B2 <--> D1
+    D1 --> D2
+    D1 <--> E1
+    D1 <--> E2
+    E3 <--> E1
+    E3 <--> E2
+    D1 --> C2
+    C1 -->|Reassess stored scenarios| C2
+```
+
+The Digital Twin follows a layered architecture separating data storage, processing, services and visualisation. This allows individual components to be updated independently and supports reproducible analysis.
+
+**Consumed and provided services**
+
+| Service | Type | Standard | Purpose |
+| --- | --- | --- | --- |
+| PDOK BAG API | Consumed | OGC API – Features | Retrieve building footprints and attributes |
+| 3DBAG data access | Consumed | CityJSON | Obtain semantic 3D building models |
+| Digital Twin API | Provided | REST, OpenAPI, JSON and GeoJSON | Retrieve buildings, create scenarios and access assessment results |
+
+A Python-based web architecture is preferred over a standalone QGIS or Blender workflow because it supports automated calculations, persistent scenarios, periodic data updates and access through external applications.
 
 ## 4. Insights
 
 ### 4.1 UI mockup
 
-Create the mockup by hand, in Figma or with a similar tool, and save an image in `figures/`.
 
-<!-- Uncomment and update this line to show your image:
+!-- Designed Using HTML
 ![UI mockup of the Digital Twin](figures/ui-mockup.png)
--->
+--
 
 ### 4.2 User interaction and expected outcomes
 
 **How does the user interact with the Digital Twin?**
 
-_Your answer here._
+- Navigate the 3D neighbourhood model through zooming, panning and rotation.
+- Select individual or multiple candidate buildings and specify the number of additional storeys.
+- Configure assessment dates, sunlight thresholds and housing estimation parameters.
+- Run the analysis and visualise proposed extensions and sunlight impacts.
+- Save and compare development scenarios.
+- Check dataset versions and reassess stored scenarios following building data updates.
 
 **What are the expected outcomes?**
 
-_Your answer here._
+- Identification of potential buildings for vertical densification.
+- Estimation of additional floor area and housing capacity.
+- Spatial visualisation of sunlight loss and affected façade points.
+- Comparison of individual and cumulative development impacts.
+- Identification of favourable housing–sunlight trade-offs to support municipal planning decisions.
+- Updated assessment results as the physical neighbourhood changes.
+  
+  ## 5. Work plan
+
+| Timeline | Planned activities | Expected outcomes |
+| --- | --- | --- |
+| By the end of December | Collect datasets, define the study area, preprocess spatial data and identify candidate buildings | Integrated spatial dataset and existing 3D neighbourhood model |
+| By mid-January | Develop additional storey generation, sunlight analysis, housing estimation, threshold evaluation, scenario storage and REST API | Functional analytical backend with scenario generation and assessment capabilities |
+| By the end of January | Integrate the interactive 3D interface, implement dataset updates, validate results and complete documentation and presentation | Functional Digital Twin prototype with documented services and reproducible methodology |
+
+### Risks and fallback strategies
+
+| Risk | Fallback strategy |
+| --- | --- |
+| Limited availability of 3DBAG data | Use an available dataset release or simplified building geometries |
+| Slow ray casting calculations | Use an accelerated ray backend, simplified meshes or fewer measurement points |
+| No new building dataset release | Test the update mechanism using controlled changes to building data |
+| Difficulties integrating CesiumJS | Use Streamlit and pydeck as a simpler alternative |
+| Limited development time | Reduce the study area and prioritise core functionalities |
