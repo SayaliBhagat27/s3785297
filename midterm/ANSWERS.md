@@ -17,6 +17,7 @@
 | What would you have done differently? | _I would introduce interactive building modifications to assess how proposed developments affect sunlight availability in surrounding buildings.._ |
 | Who are the target audience and stakeholders? | _Municipal planners, housing companies, residents and energy service providers._ |
 | How are outcomes measured? | _Energy consumption, simulated heating demand, solar radiation and geothermal energy potential._ |
+
 **Reference:** [City of Helsinki – Helsinki 3D](https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d)
 
 ### Example 2: _Zürich 4D – Digital Twin of Zürich_
