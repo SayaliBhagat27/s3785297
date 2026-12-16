@@ -69,7 +69,7 @@ _- How do previously assessed development scenarios change when the underlying b
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
-_Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios. _Municipal spatial planners require an interactive decision-support tool for identifying vertical densification opportunities and comparing development impacts. Essential functionalities include candidate selection, scenario generation, housing estimation, sunlight assessment, scenario comparison, dataset updates and API access. Threshold sensitivity analysis is a secondary functionality.__
+_Municipal spatial planners require an interactive decision-support tool for identifying vertical densification opportunities and comparing development impacts. Essential functionalities include candidate selection, scenario generation, housing estimation, sunlight assessment, scenario comparison, dataset updates and API access. Threshold sensitivity analysis is a secondary functionality._
 
 **How will you measure these outcomes?**
 
