@@ -68,9 +68,6 @@ _- How do previously assessed development scenarios change when the underlying b
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
 _Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios._
-**Data licensing and sharing**
-
-Source datasets will retain their original licensing and attribution information. Dataset versions and access dates will be documented. Project-generated code and assessment results will be shared through GitHub, subject to source licensing conditions.
 
 **How will you measure these outcomes?**
 
