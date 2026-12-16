@@ -47,7 +47,7 @@ Mekkelholt, a residential neighbourhood in northern Enschede, is selected after 
 **What is your Digital Twin goal?**
 
 _The goal is to develop an interactive 3D web-based Digital Twin that supports municipal planners in identifying suitable buildings for vertical densification while minimising negative impacts on neighbouring sunlight availability. Users will be able to simulate additional storeys on individual or multiple buildings, estimate additional housing capacity and compare sunlight impacts under configurable assessment criteria.
-The Digital Twin will maintain stored development scenarios and support periodic building data updates, with results accessible through a documented REST API._
+Unlike a one-time 3D assessment, the Digital Twin maintains stored scenarios and supports reassessment following building data updates. It is intended for preliminary planning rather than structural feasibility or formal sunlight compliance assessment._
 
 **What questions can your Digital Twin answer?**
 
@@ -69,7 +69,7 @@ _- How do previously assessed development scenarios change when the underlying b
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
-_Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios._
+_Municipal spatial planners require an interactive decision-support tool which helps them to identify potential vertical densification opportunities, evaluate their impacts on neighbouring buildings and compare alternative development scenarios. _Municipal spatial planners require an interactive decision-support tool for identifying vertical densification opportunities and comparing development impacts. Essential functionalities include candidate selection, scenario generation, housing estimation, sunlight assessment, scenario comparison, dataset updates and API access. Threshold sensitivity analysis is a secondary functionality.__
 
 **How will you measure these outcomes?**
 
