@@ -31,6 +31,7 @@
 | What would you have done differently? | _would add quantitative scenario comparisons between additional housing capacity and cumulative sunlight loss at the neighbourhood level, so planners can compare several extensions at once instead of judging each proposal separately._ |
 | Who are the target audience and stakeholders? | _Municipal planners, architects, developers, researchers and citizens._ |
 | How are outcomes measured? | _Building heights, spatial relationships, development changes over time and simulation outputs such as shadow extent._ |
+
 **Reference:** [The Digital Twin of the City of Zurich for Urban Planning (2020)](https://doi.org/10.1007/s41064-020-00092-2)
 
 ## 1. Decision Making
